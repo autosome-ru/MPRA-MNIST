@@ -10,4 +10,6 @@ scikit_learn==1.8.0
 setuptools==75.1.0
 torch
 torchmetrics
+tensorboard
+tensorboardX
 torchvision
