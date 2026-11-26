@@ -61,6 +61,10 @@ By eliminating data-wrangling barriers, MPRA-MNIST enables rapid algorithm valid
 | [`Arensbergen2019`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Arensbergen2019) | [Genome-wide mapping of autonomous promoter activity in human cells](https://pmc.ncbi.nlm.nih.gov/articles/PMC5498152/) | 10.1038/nbt.3754 | HepG2, K562 |
 | [`Ernst2016`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Ernst2016) | [Genome-scale high-resolution mapping of activating and repressive nucleotides in regulatory regions](https://pmc.ncbi.nlm.nih.gov/articles/PMC5125825/) | 10.1038/nbt.3678 | HepG2, K562 |
 | [`Reddy2023`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Reddy2023) | [Strategies for effectively modelling promoter-driven gene expression using transfer learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC10002662/) | 10.1101/2023.02.24.529941 | JURKAT, K562, THP1 |
+| [`Siraj2026`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Siraj2026) | [Functional dissection of complex trait variants at single-nucleotide resolution](https://www.nature.com/articles/s41586-026-10121-6) | 10.1038/s41586-026-10121-6 | HepG2, K562 |
+| [`Klein2020`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Klein2020) | [A systematic evaluation of the design and context dependencies of massively parallel reporter assays](https://www.nature.com/articles/s41592-020-0965-y) | 10.1038/s41592-020-0965-y | HepG2 |
+| [`Chen2025`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Chen2025) | [Context-dependent regulatory variants in Alzheimer’s disease](https://www.biorxiv.org/content/10.1101/2025.07.11.659973v2) | 10.1101/2025.07.11.659973 | THP1, HMC3, HEK293T,Brain |
+| [`Lee2025`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Lee2025) | [BRAIN-MAGNET: A functional genomics atlas for interpretation of non-coding variants](https://www.cell.com/cell/fulltext/S0092-8674(25)01234-6) | 10.1016/j.cell.2025.10.029 | HNPs |
 | BACTERIA | ----------- | ----------- | ----------- |
 | [`Evfratov2017`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Evfratov2017) | [Application of sorting and next generation sequencing to study 5΄-UTR influence on translation efficiency in Escherichia coli](https://academic.oup.com/nar/article/45/6/3487/2605795) | 10.1093/nar/gkw1141 | The JM109 E. coli strain |
 | [`Wang2020`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Wang2020) | [Synthetic promoter design in Escherichia coli based on a deep generative network](https://academic.oup.com/nar/article/48/12/6403/5837049) | 10.1093/nar/gkaa325 | The DH5α E. coli strain |
@@ -74,12 +78,9 @@ By eliminating data-wrangling barriers, MPRA-MNIST enables rapid algorithm valid
 | Priority | Artcile and link | DOI |
 |:-----------:|:-----------:|-----------|
 | HUMAN | ----------- | ----------- |
-| 1 | [Functional dissection of complex trait variants at single-nucleotide resolution](https://www.nature.com/articles/s41586-026-10121-6) | 10.1038/s41586-026-10121-6 |
-| 1 | [A systematic evaluation of the design and context dependencies of massively parallel reporter assays](https://www.nature.com/articles/s41592-020-0965-y) | 10.1038/s41592-020-0965-y |
-| 1 | [Context-dependent regulatory variants in Alzheimer’s disease](https://www.biorxiv.org/content/10.1101/2025.07.11.659973v2) | 10.1101/2025.07.11.659973 |
-| 1 | [Massively parallel characterization of regulatory elements in the developing human cortex](https://www.science.org/doi/10.1126/science.adh0559) | 10.1126/science.adh0559 |
+| 1 | [Large-scale identification of the regulatory potential of SNPs in human neural stem cells](https://www.nature.com/articles/s41467-026-79051-1) | 10.1038/s41467-026-79051-1 |
+| 1 | [Exhaustive rearrangement of an enhancer reveals that dependency-syntax encodes tissue specificity](https://www.nature.com/articles/s41588-026-02838-x) | 10.1038/s41588-026-02838-x |
 | 1 | [Multi-scale dissection, compaction and derivatization of mammalian developmental enhancers](https://www.biorxiv.org/content/10.64898/2026.04.20.719625v1) | 10.64898/2026.04.20.719625 |
-| 2 | [BRAIN-MAGNET: A functional genomics atlas for interpretation of non-coding variants](https://www.cell.com/cell/fulltext/S0092-8674(25)01234-6) | 10.1016/j.cell.2025.10.029 |
 | 2 | [Generative Design of Cell Type-Specific RNA Splicing Elements for Programmable Gene Regulation](https://www.biorxiv.org/content/10.1101/2025.11.05.686847v1) | 10.1101/2025.11.05.686847 |
 | 2 | [Fine-tuning sequence-to-expression models on personal genome and transcriptome data](https://www.biorxiv.org/content/10.1101/2024.09.23.614632v1) | 10.1101/2024.09.23.614632 |
 | 2 | [Massively parallel characterization of regulatory elements in the developing human cortex](https://pubmed.ncbi.nlm.nih.gov/38781390/) | 10.1126/science.adh0559 |
