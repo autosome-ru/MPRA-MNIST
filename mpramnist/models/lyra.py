@@ -1,22 +1,11 @@
 #@title Configure Run (press play to the left, then fill form and press "Initialize task")
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
-from torch.utils.data import Dataset, DataLoader
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn
 import math
 from einops import rearrange, repeat
-from scipy.stats import spearmanr
 torch.manual_seed(42)
-import pandas as pd
-from tqdm.auto import tqdm
 device = torch.device('cuda' if torch.cuda.is_available() else "cpu")
 
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
 
 initialized = False
 
