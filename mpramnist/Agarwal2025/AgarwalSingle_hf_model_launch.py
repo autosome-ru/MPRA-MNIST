@@ -25,7 +25,7 @@ Flags
 --decay_ratio    wsd final decay fraction; default 0.2 with wsd
 --head_lr_mult   pool/head LR = lr * this; default 1
 --no_decay_bias_norm no weight decay on biases and norm weights
---backbone_dropout ModernGENA backbone dropout; default checkpoint
+--backbone_dropout ModernGENA / DNABERT-2 backbone dropout; default checkpoint
 --ema_decay      EMA weights for val, best.pt, test; default off
 --rc_tta         average val/test over forward and RC; default off
 
@@ -208,10 +208,14 @@ the six Hugging Face launchers.
     Off by default. Biases and 1-D weights of norm modules (LayerNorm,
     RMSNorm) get weight decay 0, in the backbone group and in the head group.
 ``--backbone_dropout``
-    Default: the checkpoint config. ModernGENA only: sets
-    ``embedding_dropout``, ``attention_dropout``, and ``mlp_dropout`` of its
-    ``ModernBertConfig`` before ``from_pretrained``. For NTv3, Caduceus, and
-    DNABERT-2 a notice says the flag is ignored.
+    Default: the checkpoint config. ModernGENA: sets ``embedding_dropout``,
+    ``attention_dropout``, and ``mlp_dropout`` of its ``ModernBertConfig``
+    before ``from_pretrained``. DNABERT-2: sets ``hidden_dropout_prob``
+    (checkpoint 0.1) and ``attention_probs_dropout_prob`` (checkpoint 0.0)
+    of its ``BertConfig`` before the model is built. Caduceus-PS has no
+    dropout layer in its Mamba blocks and NTv3 exposes none, so for them a
+    notice says the flag is ignored; ``--head_dropout`` still applies to
+    Caduceus.
 ``--ema_decay``
     Off by default. Keeps an fp32 exponential moving average of the trainable
     weights on the training device, updated after every optimizer step with
@@ -917,8 +921,13 @@ def hub_token_kwargs() -> dict[str, Any]:
     return {"token": token} if token else {}
 
 
-def load_dnabert2_backbone(hub_id: str) -> nn.Module:
+def load_dnabert2_backbone(hub_id: str, dropout: Optional[float] = None) -> nn.Module:
     """Build DNABERT-2 on CPU and load its pretrained encoder weights.
+
+    ``dropout`` (``--backbone_dropout``) replaces the checkpoint's
+    ``hidden_dropout_prob`` and ``attention_probs_dropout_prob`` before the
+    model is built; None keeps the checkpoint config. Dropout has no
+    weights, so the pretrained state dict loads the same either way.
 
     Use this instead of ``AutoModel.from_pretrained`` for DNABERT-2. It
     fixes three incompatibilities between the 2023 remote code and current
@@ -952,6 +961,8 @@ def load_dnabert2_backbone(hub_id: str) -> nn.Module:
 
     token_kw = hub_token_kwargs()
     config = BertConfig.from_pretrained(hub_id, **token_kw)
+    if dropout is not None:
+        apply_backbone_dropout(config, dropout, DNABERT2_DROPOUT_FIELDS)
     model_cls = get_class_from_dynamic_module("bert_layers.BertModel", hub_id, **token_kw)
     sys.modules[model_cls.__module__].flash_attn_qkvpacked_func = None
 
@@ -1027,9 +1038,9 @@ def build_tokenizer_and_model(
         return tokenizer, model
 
     if spec.load_bert_config:
-        backbone = load_dnabert2_backbone(spec.hub_id)
+        backbone = load_dnabert2_backbone(spec.hub_id, backbone_dropout)
     elif backbone_dropout is not None:
-        # --backbone_dropout (ModernGENA only): edit the ModernBERT config
+        # --backbone_dropout (ModernGENA here): edit the ModernBERT config
         # before the weights are loaded. Without the flag the checkpoint
         # config is used unchanged, as before.
         config = AutoConfig.from_pretrained(spec.hub_id, **hub_kwargs())
@@ -1082,6 +1093,20 @@ def make_collate_fn(tokenizer: Any, spec: ModelSpec, add_rc: bool = False) -> Ca
     evaluation transform. ``split_rc_batch`` separates the two strands.
     """
 
+    def attention_mask_of(encoded: Any) -> torch.Tensor:
+        """The tokenizer's mask, or one built from ``pad_token_id``.
+
+        NTv3's tokenizer returns ``input_ids`` only and pads each batch to a
+        multiple of 128 with ``pad_token_id``. An all-ones mask would let the
+        pool average those pad tokens, so the mask is rebuilt from the pad id.
+        NTv3's own forward ignores the mask; only the pool uses it.
+        """
+        if "attention_mask" in encoded:
+            return encoded["attention_mask"]
+        if tokenizer.pad_token_id is not None:
+            return (encoded["input_ids"] != tokenizer.pad_token_id).long()
+        return torch.ones_like(encoded["input_ids"])
+
     def collate_fn(batch: list[tuple[Any, Any]]) -> dict[str, torch.Tensor]:
         sequences = ["".join(item[0]) if isinstance(item[0], list) else str(item[0]) for item in batch]
         targets = [item[1] for item in batch]
@@ -1096,10 +1121,7 @@ def make_collate_fn(tokenizer: Any, spec: ModelSpec, add_rc: bool = False) -> Ca
         labels = torch.tensor(targets, dtype=torch.float32)
         out = {"input_ids": encoded["input_ids"], "labels": labels}
         if spec.uses_attention_mask:
-            if "attention_mask" in encoded:
-                out["attention_mask"] = encoded["attention_mask"]
-            else:
-                out["attention_mask"] = torch.ones_like(encoded["input_ids"])
+            out["attention_mask"] = attention_mask_of(encoded)
         if add_rc:
             rc_encoded = tokenizer(
                 [t.reverse_complement(sequence) for sequence in sequences],
@@ -1111,10 +1133,7 @@ def make_collate_fn(tokenizer: Any, spec: ModelSpec, add_rc: bool = False) -> Ca
             )
             out["rc_input_ids"] = rc_encoded["input_ids"]
             if spec.uses_attention_mask:
-                if "attention_mask" in rc_encoded:
-                    out["rc_attention_mask"] = rc_encoded["attention_mask"]
-                else:
-                    out["rc_attention_mask"] = torch.ones_like(rc_encoded["input_ids"])
+                out["rc_attention_mask"] = attention_mask_of(rc_encoded)
         return out
 
     return collate_fn
@@ -1187,12 +1206,15 @@ COSINE_ETA_MIN = 5e-6
 
 # --backbone_dropout applies only to these backbones. ModernGENA is a ModernBERT
 # checkpoint; MODERNBERT_DROPOUT_FIELDS are the ModernBertConfig dropout fields
-# (transformers 4.48+ and 5.x). classifier_dropout is not listed: the HF
-# classifier head is not used. NTv3 (remote U-Net code), Caduceus-PS, and
-# DNABERT-2 (custom loader) are not listed, so the flag is ignored for them
-# with a printed notice.
-BACKBONE_DROPOUT_MODELS = ("moderngena-base", "moderngena-large")
+# (transformers 4.48+ and 5.x). DNABERT2_DROPOUT_FIELDS are the BertConfig
+# fields its remote code reads (embeddings, attention probabilities, and the
+# outputs of attention and MLP). classifier_dropout is not listed: the HF
+# classifier head is not used. NTv3 (remote U-Net code) and Caduceus-PS (Mamba
+# blocks have no dropout) are not listed, so the flag is ignored for them with
+# a printed notice.
+BACKBONE_DROPOUT_MODELS = ("moderngena-base", "moderngena-large", "dnabert2")
 MODERNBERT_DROPOUT_FIELDS = ("embedding_dropout", "attention_dropout", "mlp_dropout")
+DNABERT2_DROPOUT_FIELDS = ("hidden_dropout_prob", "attention_probs_dropout_prob")
 
 
 def add_finetune_args(parser: argparse.ArgumentParser) -> None:
@@ -1255,8 +1277,9 @@ def add_finetune_args(parser: argparse.ArgumentParser) -> None:
         type=float,
         default=None,
         help=(
-            "Set ModernGENA embedding/attention/MLP dropout before loading. "
-            "Default: keep the checkpoint config. Ignored for NTv3, Caduceus, DNABERT-2."
+            "Set the backbone dropout before loading: ModernGENA embedding/attention/MLP, "
+            "DNABERT-2 hidden and attention dropout. Default: keep the checkpoint config. "
+            "Ignored for NTv3 and Caduceus."
         ),
     )
     group.add_argument(
@@ -1322,16 +1345,21 @@ def resolve_backbone_dropout(model_name: str, value: Optional[float]) -> Optiona
     return value
 
 
-def apply_backbone_dropout(config: Any, value: float) -> None:
-    """Write ``value`` into the ModernBERT dropout fields of ``config``.
+def apply_backbone_dropout(
+    config: Any,
+    value: float,
+    field_names: tuple[str, ...] = MODERNBERT_DROPOUT_FIELDS,
+) -> None:
+    """Write ``value`` into the dropout fields ``field_names`` of ``config``.
 
-    Aborts when the config has none of ``MODERNBERT_DROPOUT_FIELDS``, so a
-    renamed field in a future transformers release cannot be ignored silently.
+    The default is the ModernBERT fields; DNABERT-2 passes
+    ``DNABERT2_DROPOUT_FIELDS``. Aborts when the config has none of them, so a
+    renamed field in a future release cannot be ignored silently.
     """
-    fields = [name for name in MODERNBERT_DROPOUT_FIELDS if hasattr(config, name)]
+    fields = [name for name in field_names if hasattr(config, name)]
     if not fields:
         raise SystemExit(
-            f"{type(config).__name__} has none of {MODERNBERT_DROPOUT_FIELDS}; "
+            f"{type(config).__name__} has none of {field_names}; "
             "cannot apply --backbone_dropout."
         )
     for name in fields:
