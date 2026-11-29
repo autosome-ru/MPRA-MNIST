@@ -570,3 +570,29 @@ INFO["BarbadillaMartinez2026"] = {
     "task": "Regression",
     "split": {"train": [0, 1, 2, 3], "val": 4, "test": "test"},
 }
+
+# TODO: upload PlantStarrSeq_{leaf,proto}.tsv to Zenodo and fill in the URLs
+INFO["PlantStarrSeq"] = {
+    "python_class": "PlantStarrSeqDataset",
+    "description": "The PlantStarrSeq dataset (Jores et al. 2021) contains plant STARR-seq measurements of 170 bp core promoters (-165 to +5 relative to the TSS) of Arabidopsis thaliana, maize and sorghum in two independent assay systems: tobacco leaves (leaf; 77,895 promoters) and maize protoplasts (proto; 77,962 promoters). Each promoter was measured in reporter constructs with and without the CaMV 35S enhancer, in the leaf system both in the dark and in the light. The input sequence is the measured construct ([35S enhancer] + promoter + species-specific 5' UTR); the regression task is to predict promoter strength (log2 enrichment normalized to the 35S minimal promoter) for one system, enhancer condition and light mode.",
+    "url_PlantStarrSeq_leaf.tsv": "",
+    "MD5_PlantStarrSeq_leaf.tsv": "821015a344fabeb1135dcdfb69922419",
+    "url_PlantStarrSeq_proto.tsv": "",
+    "MD5_PlantStarrSeq_proto.tsv": "aefc9b541a1beb5b2f3af8a2a366a28b",
+    "target_columns": {
+        "enrichment_35SEnh_dark": "promoter strength, with 35S enhancer, dark",
+        "enrichment_noEnh_dark": "promoter strength, without enhancer, dark",
+        "enrichment_35SEnh_light": "promoter strength, with 35S enhancer, light (leaf only)",
+        "enrichment_noEnh_light": "promoter strength, without enhancer, light (leaf only)",
+    },
+    "scalar_features": {},
+    "vector_features": {},
+    "task": "Regression",
+    "split": {"train": "1, 2, 3, 4, 5, 6, 7, 8, 9", "val": 10, "test": "test (same test set as in Jores et al. 2021)"},
+    "PlantStarrSeq_leaf_35SEnh_dark_split": {"train": 58570, "val": 6505, "test": 7146},
+    "PlantStarrSeq_leaf_noEnh_dark_split": {"train": 62260, "val": 6899, "test": 7018},
+    "PlantStarrSeq_leaf_35SEnh_light_split": {"train": 58409, "val": 6499, "test": 6951},
+    "PlantStarrSeq_leaf_noEnh_light_split": {"train": 61521, "val": 6846, "test": 7008},
+    "PlantStarrSeq_proto_35SEnh_dark_split": {"train": 61446, "val": 6829, "test": 7587},
+    "PlantStarrSeq_proto_noEnh_dark_split": {"train": 62416, "val": 6942, "test": 7493},
+}
