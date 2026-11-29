@@ -253,6 +253,12 @@ Pearson correlation, r
 | K562 | 0,88 | **0,906** | 0,8648 | 0,8663 | 0,8969 | 0,8909 |
 | SK-N-SH | 0,88 | **0,898** | 0,867 | 0,8631 | 0,8894 | 0,888 |
 
+| Cell type | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| HepG2 | 0.89 | 0.8611 | 0.8729 | 0.8905 | 0.8687 | 0.7962 |
+| K562 | 0.88 | 0.8561 | 0.8668 | 0.8844 | 0.8621 | 0.7931 |
+| SK-N-SH | 0.88 | 0.8585 | 0.8672 | 0.8801 | 0.8588 | 0.7969 |
+
 ## Citation
 
 When using this dataset, please cite the original publication:

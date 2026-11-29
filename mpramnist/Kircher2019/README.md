@@ -225,6 +225,19 @@ python3 Kircher_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoch_num
 python3 Kircher_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types K562 --elements PKLR-24h PKLR-48h --result_dir ./Kircher_dream_rnn_pklr.tsv
 ```
 
+```bash
+# ModernGENA-base
+python Kircher_hf_inference.py --model moderngena-base --cell_type <HepG2|K562>
+# ModernGENA-large
+python Kircher_hf_inference.py --model moderngena-large --cell_type <HepG2|K562>
+# NTv3
+python Kircher_hf_inference.py --model ntv3 --cell_type <HepG2|K562>
+# Caduceus-PS
+python Kircher_hf_inference.py --model caduceus --cell_type <HepG2|K562>
+# DNABERT-2
+python Kircher_hf_inference.py --model dnabert2 --cell_type <HepG2|K562>
+```
+
 ## Achieved Performance Using Basic Models
 
 Pearson correlation, r 
@@ -236,6 +249,14 @@ Pearson correlation, r
 | HepG2 | F9 | #N/A | 0,416 | 0,4314 | 0,4918 | 0,4865 | 0,2417 |
 | K562 | PKLR | #N/A | 0,425 | 0,3781 | 0,3812 | 0,425 | 0,134 |
 
+| Cell type | Element | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| HepG2 | SORT1 | #N/A | 0.3285 | 0.4287 | 0.4540 | 0.3727 | 0.3524 |
+| HepG2 | LDLR | #N/A | 0.3175 | 0.4111 | 0.4892 | 0.4064 | 0.3788 |
+| HepG2 | F9 | #N/A | 0.3481 | 0.4368 | 0.4686 | 0.5385 | 0.4971 |
+| K562 | PKLR | #N/A | 0.2887 | 0.3196 | 0.3715 | 0.3879 | 0.3149 |
+
+For the DNA language models (ModernGENA-base, ModernGENA-large, NTv3, Caduceus-PS, DNABERT-2) Kircher2019 is scored with the 9 AgarwalSingle k-fold models of the matching cell line (HepG2 for SORT1, LDLR and F9; K562 for PKLR; see the k-fold description in `../Agarwal2025/README.md`). Each variant is scored as the prediction for the alternative minus the prediction for the reference sequence (both in the Agarwal flanks, averaged over the forward and reverse-complement strands), and Pearson r against the measured effect is computed for each of the 9 models. The table reports the mean over the 9 models.
 
 ## Citation
 
