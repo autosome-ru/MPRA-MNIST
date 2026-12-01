@@ -571,13 +571,12 @@ INFO["BarbadillaMartinez2026"] = {
     "split": {"train": [0, 1, 2, 3], "val": 4, "test": "test"},
 }
 
-# TODO: upload PlantStarrSeq_{leaf,proto}.tsv to Zenodo and fill in the URLs
 INFO["PlantStarrSeq"] = {
     "python_class": "PlantStarrSeqDataset",
     "description": "The PlantStarrSeq dataset (Jores et al. 2021) contains plant STARR-seq measurements of 170 bp core promoters (-165 to +5 relative to the TSS) of Arabidopsis thaliana, maize and sorghum in two independent assay systems: tobacco leaves (leaf; 77,895 promoters) and maize protoplasts (proto; 77,962 promoters). Each promoter was measured in reporter constructs with and without the CaMV 35S enhancer, in the leaf system both in the dark and in the light. The input sequence is the measured construct ([35S enhancer] + promoter + species-specific 5' UTR); the regression task is to predict promoter strength (log2 enrichment normalized to the 35S minimal promoter) for one system, enhancer condition and light mode.",
-    "url_PlantStarrSeq_leaf.tsv": "",
+    "url_PlantStarrSeq_leaf.tsv": "https://zenodo.org/records/24717270/files/PlantStarrSeq_leaf.tsv?download=1",
     "MD5_PlantStarrSeq_leaf.tsv": "821015a344fabeb1135dcdfb69922419",
-    "url_PlantStarrSeq_proto.tsv": "",
+    "url_PlantStarrSeq_proto.tsv": "https://zenodo.org/records/24717270/files/PlantStarrSeq_proto.tsv?download=1",
     "MD5_PlantStarrSeq_proto.tsv": "aefc9b541a1beb5b2f3af8a2a366a28b",
     "target_columns": {
         "enrichment_35SEnh_dark": "promoter strength, with 35S enhancer, dark",
