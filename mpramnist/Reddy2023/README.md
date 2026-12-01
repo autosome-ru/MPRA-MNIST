@@ -186,6 +186,19 @@ python3 ReddyReg_model_launch.py --model PARM --lr 1e-2 --wd 1e-1 --result_dir .
 python3 ReddyReg_model_launch.py --model DREAM-RNN --lr 1e-2 --wd 1e-1 --result_dir ./Reddy_dream-rnn.tsv --batch_size 1024 --epoch_num 50 --runs 5
 ```
 
+```bash
+# ModernGENA-base
+python Reddy_hf_model_launch.py --model moderngena-base --runs 5 --batch_size 256 --scheduler step_cosine --warmup_ratio 0.06
+# ModernGENA-large
+python Reddy_hf_model_launch.py --model moderngena-large --runs 5 --batch_size 128 --scheduler step_cosine
+# NTv3
+python Reddy_hf_model_launch.py --model ntv3 --runs 5 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+# Caduceus-PS
+python Reddy_hf_model_launch.py --model caduceus --runs 5 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06 --head_lr_mult 10
+# DNABERT-2
+python Reddy_hf_model_launch.py --model dnabert2 --runs 5 --batch_size 256 --scheduler step_cosine --warmup_ratio 0.06 --head_lr_mult 10
+```
+
 ## Original Benchmark Quality
 
 Pearson correlation, r
@@ -195,6 +208,12 @@ Pearson correlation, r
 | Jurkat | 0,615 | 0,592 | 0,5202 | 0,5137 | 0,6411 | 0.5999 |
 | K562 | 0,599 | 0,604 | 0,5322 | 0,4931 | 0,63 | 0.5867 |
 | THP1 | 0,555 | 0,507 | 0,4623 | 0,4516 | 0,5701 | 0.5347 |
+
+| Cell type | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Jurkat | 0.599 | 0.7254 | 0.7478 | 0.7263 | 0.6346 | 0.6830 |
+| K562 | 0.615 | 0.7105 | 0.7333 | 0.7096 | 0.6200 | 0.6736 |
+| THP-1 | 0.555 | 0.6540 | 0.6881 | 0.6488 | 0.5433 | 0.6140 |
 
 ## Citation
 

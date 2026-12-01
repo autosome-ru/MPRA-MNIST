@@ -188,6 +188,11 @@ python3 deAlmeida_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoch_n
 | Developmental | 0,68 | 0.7274 | 0,7121 | 0.6871 | 0.7117 | 0.7295 |
 | Housekeeping | 0,74 | 0.7962 | 0,7815 | 0.7751 | 0.7845 | 0.7986 |
 
+| Experiment | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Developmental | 0.68 | 0.6672 | 0.6901 | 0.6944 | 0.6415 | 0.6797 |
+| Housekeeping | 0.74 | 0.7635 | 0.7838 | 0.7856 | 0.7560 | 0.7694 |
+
 ## Citation
 
 When using this dataset, please cite the original publication:

@@ -198,6 +198,19 @@ python3 Rafi_model_launch.py --model Lyra --epoch_num 30 --runs 5 --result_dir .
 python3 Rafi_model_launch.py --model ReporterNet --lr 0.005 --wd 0.01 --epoch_num 12 --runs 5 --result_dir ./rafi_reporternet.tsv
 ```
 
+```bash
+# ModernGENA-base
+python Rafi_hf_model_launch.py --model moderngena-base --runs 1 --epoch_num 10 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.999
+# ModernGENA-large
+python Rafi_hf_model_launch.py --model moderngena-large --runs 1 --epoch_num 10 --scheduler step_cosine --warmup_ratio 0.06 --head_lr_mult 10
+# NTv3
+python Rafi_hf_model_launch.py --model ntv3 --runs 1 --epoch_num 8 --scheduler step_cosine --warmup_ratio 0.06
+# Caduceus-PS
+python Rafi_hf_model_launch.py --model caduceus --runs 1 --epoch_num 10 --scheduler step_cosine --warmup_ratio 0.06 --head_lr_mult 10 --num_workers 0
+# DNABERT-2
+python Rafi_hf_model_launch.py --model dnabert2 --runs 1 --epoch_num 10 --scheduler step_cosine --warmup_ratio 0.06 --head_lr_mult 10
+```
+
 ## Achieved Performance Using Basic Models
 
 Pearson correlation, r^2
@@ -215,6 +228,18 @@ Experiment | Original performance | MPRALegnet | Mprann | Malinois | PARM | DREA
 | Motif Tiling | 0.9009 | 0,855 | 0,6644| 0,5916 | 0,5131 | 0.8644 |
 
  
+
+| Experiment | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| All Sequences | 0.95 | 0.9081 | 0.9167 | 0.9308 | 0.9205 | 0.9170 |
+| High | 0.51 | 0.4781 | 0.5337 | 0.5115 | 0.2317 | 0.5057 |
+| Low | 0.51 | 0.4161 | 0.4045 | 0.4247 | 0.3899 | 0.3714 |
+| Native | 0.78 | 0.6884 | 0.7190 | 0.7263 | 0.7067 | 0.6975 |
+| Random | 0.96 | 0.9342 | 0.9307 | 0.9401 | 0.9409 | 0.9324 |
+| Challenging | 0.94 | 0.8774 | 0.9031 | 0.9278 | 0.8899 | 0.9005 |
+| SNVs | 0.73 | 0.6479 | 0.6557 | 0.6789 | 0.6827 | 0.6563 |
+| Motif Perturbation | 0.96 | 0.9332 | 0.9212 | 0.9518 | 0.9420 | 0.9290 |
+| Motif Tiling | 0.91 | 0.8366 | 0.8646 | 0.8446 | 0.8536 | 0.8657 |
 
 ## Citation
 

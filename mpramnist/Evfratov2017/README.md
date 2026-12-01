@@ -139,6 +139,22 @@ python3 Evfratov_model_launch.py --model PARM --lr 1e-2 --wd 1e-1 --result_dir .
 python3 Evfratov_model_launch.py --model DREAM-RNN --lr 1e-2 --wd 1e-1 --result_dir ./evfratov_dream-rnn.tsv --batch_size 1024 --epoch_num 50 --runs 5
 ```
 
+```bash
+# ModernGENA-base
+python Evfratov_hf_model_launch.py --model moderngena-base --length_of_seq <23|33> --runs 5 --batch_size 64 --epoch_num 30 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+# ModernGENA-large
+python Evfratov_hf_model_launch.py --model moderngena-large --length_of_seq 23 --runs 5 --batch_size 64 --epoch_num 15 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+python Evfratov_hf_model_launch.py --model moderngena-large --length_of_seq 33 --runs 5 --batch_size 64 --epoch_num 15 --scheduler step_cosine --warmup_ratio 0.06
+# NTv3
+python Evfratov_hf_model_launch.py --model ntv3 --length_of_seq 23 --runs 5 --batch_size 64 --epoch_num 10 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+python Evfratov_hf_model_launch.py --model ntv3 --length_of_seq 33 --runs 5 --batch_size 64 --epoch_num 10 --scheduler step_cosine --warmup_ratio 0.06
+# Caduceus-PS
+python Evfratov_hf_model_launch.py --model caduceus --length_of_seq <23|33> --runs 5 --batch_size 64 --epoch_num 6 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+# DNABERT-2
+python Evfratov_hf_model_launch.py --model dnabert2 --length_of_seq 23 --runs 5 --batch_size 64 --epoch_num 15 --lr 3e-5 --scheduler step_cosine --warmup_ratio 0.1 --ema_decay 0.99
+python Evfratov_hf_model_launch.py --model dnabert2 --length_of_seq 33 --runs 5 --batch_size 64 --epoch_num 20 --lr 3e-5 --scheduler step_cosine --warmup_ratio 0.1 --head_lr_mult 10
+```
+
 ## Original Benchmark Quality
 
 **F1 Score**
@@ -147,6 +163,11 @@ python3 Evfratov_model_launch.py --model DREAM-RNN --lr 1e-2 --wd 1e-1 --result_
 |-----------|:---------------:|:---------------:|:----------------:|:-------------------:|:--------------------:|:--------------------:| :--------------------:|
 | The JM109 E. coli strain | 20 nucleotides| 0,22 | 0,516 | 0,4934 | 0,4517 | 0,4767 | 0,529 |
 | The JM109 E. coli strain | 30 nucleotides | 0,22 | 0,384 | 0,2271 | 0,3547 | 0,4106 | 0,433 |
+
+| Cell type | Experiment | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| The JM109 E. coli strain | 20 nucleotides | 0.22 | 0.4475 | 0.4549 | 0.5381 | 0.5357 | 0.4016 |
+| The JM109 E. coli strain | 30 nucleotides | 0.22 | 0.3923 | 0.3972 | 0.4590 | 0.4416 | 0.3651 |
 
 ## Citation
 

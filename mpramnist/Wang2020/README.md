@@ -157,6 +157,21 @@ python3 Wang_model_launch.py --model PARM --lr 1e-3 --wd 1e-4 --result_dir ./wan
 python3 Wang_model_launch.py --model DREAM-RNN --lr 1e-3 --wd 1e-4 --result_dir ./wang_dream-rnn.tsv --batch_size 1024 --epoch_num 50 --runs 5
 ```
 
+```bash
+# ModernGENA-base
+python Wang_hf_model_launch.py --model moderngena-base --runs 5 --epoch_num 30 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+# ModernGENA-large
+python Wang_hf_model_launch.py --model moderngena-large --runs 5 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+# NTv3
+python Wang_hf_model_launch.py --model ntv3 --runs 5 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99
+# Caduceus-PS
+python Wang_hf_model_launch.py --model caduceus --runs 5 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.99 --wd 0.15 --head_dropout 0.5
+# DNABERT-2
+python Wang_hf_model_launch.py --model dnabert2 --runs 5 --lr 3e-5 --scheduler step_cosine --warmup_ratio 0.1 --ema_decay 0.99
+```
+
+The DNA language models (ModernGENA-base, ModernGENA-large, NTv3, Caduceus-PS, DNABERT-2) are trained on log10(activity) (the launcher default `--target_log`, Huber loss); the models above are trained on raw activity. The activities are log-normal and span more than five orders of magnitude: on the raw scale a few extreme promoters dominate the squared error (the single most active training promoter alone carries most of the raw-scale variance), so training on raw values chases these outliers and is unstable from run to run. On the log scale every promoter contributes comparably. Predictions are mapped back with 10^x, and both scores are reported: Pearson r on the raw scale (comparable to the original study) and on the log10 scale.
+
 ## Original Benchmark Quality
 
 **Pearson correlation, r**
@@ -165,6 +180,10 @@ python3 Wang_model_launch.py --model DREAM-RNN --lr 1e-3 --wd 1e-4 --result_dir 
 |-----------|:---------------:|:----------------:|:-------------------:|:--------------------:|:--------------------:| :--------------------:|
 | The DH5α E. coli strain | 0,25 | 0,269 | 0,0549 | 0,1044 | 0,2584 | 0,0466 |
 
+| Cell type | Metric | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| The DH5α E. coli strain | Pearson, r (raw activity) | 0.25 | 0.1020 | 0.0965 | 0.1633 | 0.0769 | 0.1092 |
+| The DH5α E. coli strain | Pearson, r (log10 activity) | #N/A | 0.2716 | 0.2668 | 0.4567 | 0.2336 | 0.2707 |
 
 ## Citation
 

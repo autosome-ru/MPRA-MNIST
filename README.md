@@ -74,6 +74,8 @@ By eliminating data-wrangling barriers, MPRA-MNIST enables rapid algorithm valid
 | [`Vaishnav2024`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Vaishnav2024) | [The evolution, evolvability and engineering of gene regulatory DNA](https://www.nature.com/articles/s41586-022-04506-6) | 10.1038/s41586-022-04506-6 | strains Y8205, S288C::ura3, etc |
 | DROSOPHILA | ----------- | ----------- | ----------- |
 | [`deAlmeida2022`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/deAlmeida2022) | [DeepSTARR predicts enhancer activity from DNA sequence and enables the de novo design of synthetic enhancers](https://www.nature.com/articles/s41588-022-01048-5) | 10.1038/s41588-022-01048-5 | Drosophila S2 |
+| PLANTS | ----------- | ----------- | ----------- |
+| [`Jores2021`](https://github.com/autosome-ru/MPRA-MNIST/tree/main/mpramnist/Jores2021) | [Synthetic promoter designs enabled by a comprehensive analysis of plant core promoters](https://www.nature.com/articles/s41477-021-00932-y) | 10.1038/s41477-021-00932-y | Tobacco leaves, maize protoplasts |
 
 ## Planned datasets
 | Priority | Artcile and link | DOI |
@@ -99,5 +101,4 @@ By eliminating data-wrangling barriers, MPRA-MNIST enables rapid algorithm valid
 | YEAST | ----------- | ----------- |
 | 3 | [Deep learning of the regulatory grammar of yeast 5′ untranslated regions from 500,000 random sequences](https://genome.cshlp.org/content/27/12/2015) | 10.1101/gr.224964.117 |
 | PLANTS | ----------- | ----------- |
-| 1 | [Synthetic promoter designs enabled by a comprehensive analysis of plant core promoters](https://www.nature.com/articles/s41477-021-00932-y) | 10.1038/s41477-021-00932-y |
 | 3 | [Arabidopsis and maize terminator strength is determined by GC content, polyadenylation motifs and cleavage probability](https://www.nature.com/articles/s41467-024-50174-7) | 10.1038/s41467-024-50174-7 |

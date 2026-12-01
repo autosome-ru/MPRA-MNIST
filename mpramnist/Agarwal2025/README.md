@@ -268,6 +268,23 @@ python3 AgarwalSingle_model_launch.py --model PARM --lr 0.01 --wd 0.1 --epoch_nu
 python3 AgarwalSingle_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalsingle_dream_rnn.tsv
 ```
 
+```bash
+# ModernGENA-base
+python AgarwalSingle_hf_model_launch.py --model moderngena-base --cell_types <HepG2|K562|WTC11> --runs 1 --epoch_num 10 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.998
+# ModernGENA-large
+python AgarwalSingle_hf_model_launch.py --model moderngena-large --cell_types <HepG2|WTC11> --runs 1 --epoch_num 10 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.998
+python AgarwalSingle_hf_model_launch.py --model moderngena-large --cell_types K562 --runs 1 --epoch_num 10 --scheduler step_cosine --warmup_ratio 0.06 --head_lr_mult 10
+# NTv3
+python AgarwalSingle_hf_model_launch.py --model ntv3 --cell_types HepG2 --runs 1 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06
+python AgarwalSingle_hf_model_launch.py --model ntv3 --cell_types <K562|WTC11> --runs 1 --epoch_num 10 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.998
+# Caduceus-PS
+python AgarwalSingle_hf_model_launch.py --model caduceus --cell_types <HepG2|WTC11> --runs 1 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06
+python AgarwalSingle_hf_model_launch.py --model caduceus --cell_types K562 --runs 1 --epoch_num 5 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.998 --num_workers 0
+# DNABERT-2
+python AgarwalSingle_hf_model_launch.py --model dnabert2 --cell_types <HepG2|WTC11> --runs 1 --epoch_num 10 --batch_size 128 --scheduler step_cosine --warmup_ratio 0.06 --ema_decay 0.998
+python AgarwalSingle_hf_model_launch.py --model dnabert2 --cell_types K562 --runs 1 --scheduler step_cosine --warmup_ratio 0.06
+```
+
 ### AgarwalMulti
 ```bash
 #MPRALegNet
@@ -294,6 +311,14 @@ Pearson correlation, r
 | K562 | **0,8514** | 0,83 | 0,7901 | 0.7816 | 0.823 | 0.8012 |
 | WTC11 | **0,7354** | 0,718 | 0,6796 | 0.6254 | 0.7237 | 0.6724 |
 
+| Cell type | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| HepG2 | 0.8189 | 0.7121 | 0.7369 | 0.7521 | 0.7089 | 0.7068 |
+| K562 | 0.8514 | 0.7661 | 0.7848 | 0.8011 | 0.7631 | 0.7484 |
+| WTC11 | 0.7354 | 0.7191 | 0.7466 | 0.7210 | 0.6725 | 0.6932 |
+
+For the DNA language models (ModernGENA-base, ModernGENA-large, NTv3, Caduceus-PS, DNABERT-2) AgarwalSingle is evaluated with k-fold cross-validation. The data are split into 10 folds; fold 10 is the fixed test fold. For k = 1..9 a model is trained on the remaining 8 folds with fold k as the validation fold (best epoch by validation Pearson) and is then evaluated on fold 10 (one launch with `--runs 1` trains all 9 models). The table reports the mean test Pearson r of the 9 models.
+
 ### AgarwalMulti
 
 Pearson correlation, r
@@ -303,6 +328,12 @@ Pearson correlation, r
 | HepG2 | 0,78 | **0,798** | 0,7633 | 0.708170 | 0.7886 | 0.742 |
 | K562 | 0,75 | **0,759** | 0,7248 | 0.666216 | 0.755 | 0.6883 |
 | WTC11 | 0,77 | **0,77** | 0,738 | 0.690842 | 0.7658 | 0.7034 |
+
+| Cell type | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| HepG2 | 0.78 | 0.6947 | 0.7392 | 0.7191 | 0.7136 | 0.6923 |
+| K562 | 0.75 | 0.6506 | 0.7056 | 0.6779 | 0.6615 | 0.6421 |
+| WTC11 | 0.77 | 0.6972 | 0.7344 | 0.7073 | 0.6876 | 0.6727 |
 
 ## Citation
 
