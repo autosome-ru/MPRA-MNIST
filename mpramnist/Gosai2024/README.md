@@ -239,8 +239,12 @@ python3 Gosai_model_launch.py --model Malinois --lr 0.0032658700881052086 --wd 0
 python3 Gosai_model_launch.py --model MPRAnn --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 SKNSH --result_dir ./Gosai_mprann.tsv
 #PARM
 python3 Gosai_model_launch.py --model PARM --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 SKNSH --result_dir ./Gosai_parm.tsv
-#PARM
-python3 Gosai_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 SKNSH --result_dir ./Gosai_dream_rnn.tsv
+#DREAM-RNN
+python3 Gosai_model_launch.py --model DREAM-RNN --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 SKNSH --result_dir ./Gosai_dream_rnn.tsv
+#Lyra
+python3 Gosai_model_launch.py --model Lyra --lr 0.001 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 SKNSH --result_dir ./Gosai_lyra.tsv
+#ReporterNet
+python3 Gosai_model_launch.py --model ReporterNet --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 SKNSH --result_dir ./Gosai_reporternet.tsv
 ```
 
 ## Achieved Performance Using Basic Models
