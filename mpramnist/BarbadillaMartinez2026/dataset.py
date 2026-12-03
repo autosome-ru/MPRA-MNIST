@@ -20,6 +20,10 @@ class BarbadillaMartinezDataset(MpraDataset):
         "CACGACG" # for focused dataset, part of adapter
     )
 
+    PLASMID: ClassVar[str] = (
+        "actaccgggcgtattttttgagttatcgagattttcaggagctaaggaagctaaaatgagccatattcaacgggaaacgtcttgctcgaggccgcgattaaattccaacatggatgctgatttatatgggtataaatgggctcgcgataatgtcgggcaatcaggtgcgacaatctatcgattgtatgggaagcccgatgcgccagagttgtttctgaaacatggcaaaggtagcgttgccaatgatgttacagatgagatggtcaggctaaactggctgacggaatttatgcctcttccgaccatcaagcattttatccgtactcctgatgatgcatggttactcaccactgcgatcccagggaaaacagcattccaggtattagaagaatatcctgattcaggtgaaaatattgttgatgcgctggcagtgttcctgcgccggttgcattcgattcctgtttgtaattgtccttttaacggcgatcgcgtatttcgtctcgctcaggcgcaatcacgaatgaataacggtttggttggtgcgagtgattttgatgacgagcgtaatggctggcctgttgaacaagtctggaaagaaatgcataagcttttgccattctcaccggattcagtcgtcactcatggtgatttctcacttgataaccttatttttgacgaggggaaattaataggttgtattgatgttggacgagtcggaatcgcagaccgataccaggatcttgccatcctatggaactgcctcggtgagttttctccttcattacagaaacggctttttcaaaaatatggtattgataatcctgatatgaataaattgcagtttcacttgatgctcgatgagtttttctaatgagggcccaaatgtaatcacctggctcaccttcgggtgggcctttctgcgttgctggcgtttttccataggctccgcccccctgacgagcatcacaaaaatcgatgctcaagtcagaggtggcgaaacccgacaggactataaagataccaggcgtttccccctggaagctccctcgtgcgctctcctgttccgaccctgccgcttaccggatacctgtccgcctttctcccttcgggaagcgtggcgctttctcatagctcacgctgtaggtatctcagttcggtgtaggtcgttcgctccaagctgggctgtgtgcacgaaccccccgttcagcccgaccgctgcgccttatccggtaactatcgtcttgagtccaacccggtaagacacgacttatcgccactggcagcagccactggtaacaggattagcagagcgaggtatgtaggcggtgctacagagttcttgaagtggtggcctaactacggctacactagaagaacagtatttggtatctgcgctctgctgaagccagttacctcggaaaaagagttggtagctcttgatccggcaaacaaaccaccgctggtagcggtggtttttttgtttgcaagcagcagattacgcgcagaaaaaaaggatctcaagaagatcctttgattttctaccgaagaaaggcccacccgtgaaggtgagccagtgagttgattgcagtccagttacgctggagtctgaggctcgtcctgaatgatgattaactataacggtcctaaggtagcgaaccagtgat<__ENHANCER_SEQ__>cgactggagatcggaagagcacacgtctgaactccagtcactagggataacagggtaatACACTCTTTCCCTACACGACGCTCTTCCGATCTNNNNNNNNNNNNNNNNNNNNcctagctaactataacggtcctaaggtagcgaaggatccatgcccgccatgaagatcgagtgccgcatcaccggcaccctgaacggcgtggagttcgagctggtgggcggcggagagggcacccccgagcagggccgcatgaccaacaagatgaagagcaccaaaggcgccctgaccttcagcccctacctgctgagccacgtgatgggctacggcttctaccacttcggcacctaccccagcggctacgagaaccccttcctgcacgccatcaacaacggcggctacaccaacacccgcatcgagaagtacgaggacggcggcgtgctgcacgtgagcttcagctaccgctacgaggccggccgcgtgatcggcgacttcaaggtggtgggcaccggcttccccgaggacagcgtgatcttcaccgacaagatcatccgcagcaacgccaccgtggagcacctgcaccccatgggcgataacgtgctggtgggcagcttcgcccgcaccttcagcctgcgcgacggcggctactacagcttcgtggtggacagccacatgcacttcaagagcgccatccaccccagcatcctgcagaacgggggccccatgttcgccttccgccgcgtggaggagctgcacagcaacaccgagctgggcatcgtggagtaccagcacgccttcaagacccccatcgccttcgccagatctcgagctcgatgagtttggacaaaccacaactagaatgcagtgaaaaaaatgctttatttgtgaaatttgtgatgctattgctttatttgtaaccattataagctgcaataaaggatcctctagatatcgctcaatactgaccatttaaatcatacctgacctccatagcagaaagtcaaaagcctccgaccggaggcttttgacttgatcggcacgtaagaggttccaactttcaccataatgaaataagatc"
+    )
+
     FEATURE_TYPES: ClassVar[dict[str, int]] = {
         'promoter': 0,
         'enchancer': 1
@@ -66,7 +70,7 @@ class BarbadillaMartinezDataset(MpraDataset):
                  cell_type: str | list[str] = 'AGS', 
                  transform: Callable | None = None,
                  target_transform: Callable | None = None,
-                 normalization_treshold: int | None = None,
+                 normalization_threshold: int | None = None,
                  feature_types: list[str] =['promoter'],
                  genomes: list[str] | str = 'all', # which genomes should be used, applicable for genomewide libraries only
                  filter_ambiguous: bool = True, # whether to filter out snps with ambiguous bases, applicable for genomewide libraries only
@@ -99,8 +103,8 @@ class BarbadillaMartinezDataset(MpraDataset):
         self.version = version
 
         normalization_column = self.LIBRARY_2_NORMALIZATION[version]
-        normalization_threshold = self.NORMALIZATION_2_THRESHOLD[normalization_column]
-        
+        normalization_threshold = self.NORMALIZATION_2_THRESHOLD[normalization_column] if normalization_threshold is None else normalization_threshold
+               
         data = self.retrieve_data(folds, version)
         self.normalization_column = normalization_column
         self.normalization_threshold = normalization_threshold
