@@ -51,11 +51,11 @@ The tables contain only genomic coordinates; the sequences are extracted from th
 ### Focused library v1 (AGS, HAP1)
 
 ```
-pDNA_pHY3_T2	chr	    start	    end	    strand	 ...	Log2RPM_HAP1    ...	    Log2RPM_AGS	...
-6.000000	    chr8	37653995	37654176	+	 ...    0.000000	    ...     0.154151	...
-7.000000	    chr4	114238680	114238827	-	 ...    0.000000	    ...     0.133531	...
-6.000000	    chr11	46848179	46848549	+	 ...    2.169925	    ...     2.100061	...
-13.000000	    chr4	21699153	21699421	-	 ...    0.000000	    ...     0.074108	...
+pDNA_pHY3_T2	    chr	        start	        end	        strand	    ...	Log2RPM_HAP1    ...	    Log2RPM_AGS	...
+6.000000	        chr8	    37653995	    37654176	    +	    ...    0.000000	    ...     0.154151	...
+7.000000	        chr4	    114238680	    114238827	    -	    ...    0.000000	    ...     0.133531	...
+6.000000	        chr11	    46848179	    46848549	    +	    ...    2.169925	    ...     2.100061	...
+13.000000	        chr4	    21699153	    21699421	    -	    ...    0.000000	    ...     0.074108	...
 ```
 
 #### Column descriptions:
@@ -243,17 +243,17 @@ val_loader = DataLoader(
 
 ```bash
 #MPRALegNet
-python3 BarbadillaMartinez_model_launch.py --model MPRALegNet --result_dir ./Barb_legnet_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
-python3 BarbadillaMartinez_model_launch.py --model MPRALegNet --result_dir ./Barb_legnet_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
-python3 BarbadillaMartinez_model_launch.py --model MPRALegNet --result_dir ./Barb_legnet_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
+python3 BarbadillaMartinez_model_launch.py --model MPRALegNet --wd 2e-2  --result_dir ./Barb_legnet_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
+python3 BarbadillaMartinez_model_launch.py --model MPRALegNet --wd 2e-2 --result_dir ./Barb_legnet_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
+python3 BarbadillaMartinez_model_launch.py --model MPRALegNet --wd 2e-2 --result_dir ./Barb_legnet_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
 #Malinois
 python3 BarbadillaMartinez_model_launch.py --model Malinois --result_dir ./Barb_malinois_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
 python3 BarbadillaMartinez_model_launch.py --model Malinois --result_dir ./Barb_malinois_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
 python3 BarbadillaMartinez_model_launch.py --model Malinois --result_dir ./Barb_malinois_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
 #MPRAnn
-python3 BarbadillaMartinez_model_launch.py --model MPRAnn --result_dir ./Barb_mprann_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
-python3 BarbadillaMartinez_model_launch.py --model MPRAnn --result_dir ./Barb_mprann_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
-python3 BarbadillaMartinez_model_launch.py --model MPRAnn --result_dir ./Barb_mprann_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
+python3 BarbadillaMartinez_model_launch.py --model MPRAnn --wd 2e-2 --result_dir ./Barb_mprann_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
+python3 BarbadillaMartinez_model_launch.py --model MPRAnn --wd 2e-2 --result_dir ./Barb_mprann_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
+python3 BarbadillaMartinez_model_launch.py --model MPRAnn --wd 2e-2 --result_dir ./Barb_mprann_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
 #PARM
 python3 BarbadillaMartinez_model_launch.py --model PARM --result_dir ./Barb_parm_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
 python3 BarbadillaMartinez_model_launch.py --model PARM --result_dir ./Barb_parm_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
@@ -262,6 +262,14 @@ python3 BarbadillaMartinez_model_launch.py --model PARM --result_dir ./Barb_parm
 python3 BarbadillaMartinez_model_launch.py --model DREAM-RNN --result_dir ./Barb_dream-rnn_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
 python3 BarbadillaMartinez_model_launch.py --model DREAM-RNN --result_dir ./Barb_dream-rnn_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
 python3 BarbadillaMartinez_model_launch.py --model DREAM-RNN --result_dir ./Barb_dream-rnn_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
+#ReporterNet
+python3 BarbadillaMartinez_model_launch.py --model ReporterNet --result_dir ./Barb_reporternet_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
+python3 BarbadillaMartinez_model_launch.py --model ReporterNet --result_dir ./Barb_reporternet_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
+python3 BarbadillaMartinez_model_launch.py --model ReporterNet --result_dir ./Barb_reporternet_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
+#Lyra
+python3 BarbadillaMartinez_model_launch.py --model Lyra --result_dir ./Barb_lyra_focused_v1.tsv --epoch_num 5 --cell_types AGS HAP1
+python3 BarbadillaMartinez_model_launch.py --model Lyra --result_dir ./Barb_lyra_focused_v2.tsv --epoch_num 5 --cell_types HepG2 K562 MCF7 U2OS HCT116 HEK293 LNCaP
+python3 BarbadillaMartinez_model_launch.py --model Lyra --result_dir ./Barb_lyra_genomewide.tsv --epoch_num 5 --cell_types HepG2_genomewide K562_genomewide
 ```
 
 ## Achieved Performance Using Basic Models

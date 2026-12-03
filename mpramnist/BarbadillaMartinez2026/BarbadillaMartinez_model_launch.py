@@ -177,7 +177,7 @@ def build_model(model_name: str, in_channels: int, seq_len: int, num_outputs: in
         model.apply(initialize_weights)
 
     elif model_name == "MPRAnn":
-        model = MPRAnn(output_dim=num_outputs)
+        model = MPRAnn(output_dim=num_outputs, end_sigmoid= False)
 
     elif model_name == "Malinois":
         model = BassetBranched(input_len=seq_len, n_outputs=num_outputs)
@@ -195,7 +195,7 @@ def build_model(model_name: str, in_channels: int, seq_len: int, num_outputs: in
     elif model_name == "ReporterNet":
         model = ReporterNet(dropout_rate=0.2, output_dim=num_outputs)
         model.apply(initialize_weights_reporternet)
-        learning_rate_reduce = None
+        #learning_rate_reduce = None
 
     else:
         raise ValueError(f"Unknown model: {model_name}")
@@ -321,7 +321,8 @@ def run_single_training_run(run_idx: int, args: argparse.Namespace, transforms: 
     )
 
     # ---- Trainer setup ----------------------------------------------------
-    logger = pl_loggers.TensorBoardLogger(f"./{args.model}_logs", name="_".join(args.cell_types))
+    log_name = "_".join(args.cell_types)
+    logger = pl_loggers.TensorBoardLogger(f"./{args.model}_logs", name=log_name + f"_lr_{args.lr}_wd_{args.wd}")
 
     early_stopping_callback = EarlyStopping(
         monitor="val_pearson", mode="max", patience=8, min_delta=0.0
