@@ -266,6 +266,10 @@ python3 AgarwalSingle_model_launch.py --model MPRAnn --lr 0.01 --wd 0.1 --epoch_
 python3 AgarwalSingle_model_launch.py --model PARM --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalsingle_parm.tsv
 #DREAM-RNN
 python3 AgarwalSingle_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalsingle_dream_rnn.tsv
+#ReporterNet
+python3 AgarwalSingle_model_launch.py --model ReporterNet --lr 0.0005 --wd 0.01 --epoch_num 80 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalsingle_reporternet.tsv
+#Lyra
+python3 AgarwalSingle_model_launch.py --model Lyra --lr 0.01 --wd 0.1 --epoch_num 35 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalsingle_Lyra.tsv
 ```
 
 ```bash
@@ -297,6 +301,10 @@ python3 AgarwalMulti_model_launch.py --model MPRAnn --lr 0.01 --wd 0.1 --epoch_n
 python3 AgarwalMulti_model_launch.py --model PARM --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalmulti_parm.tsv
 #DREAM-RNN
 python3 AgarwalMulti_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoch_num 50 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalmulti_dream_rnn.tsv
+#ReporterNet
+python3 AgarwalMulti_model_launch.py --model ReporterNet --lr 0.0005 --wd 0.01 --epoch_num 80 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalmulti_reporternet.tsv
+#Lyra
+python3 AgarwalMulti_model_launch.py --model Lyra --lr 0.01 --wd 0.1 --epoch_num 35 --runs 5 --cell_types HepG2 K562 WTC11 --result_dir ./Agarwalmulti_Lyra.tsv
 ```
 
 ## Achieved Performance Using Basic Models
@@ -305,11 +313,11 @@ python3 AgarwalMulti_model_launch.py --model DREAM_RNN --lr 0.01 --wd 0.1 --epoc
 
 Pearson correlation, r
 
-| Cell type | Original performance | MPRALegnet | Mprann | Malinois | PARM | DREAM-RNN |
-|-----------|:---------------:|:----------------:|:-------------------:|:--------------------:|:--------------------:|:--------------------:|
-| HepG2 | **0,8189** | 0,806 | 0,7736 | 0.7274 | 0.7985 | 0.7767 |
-| K562 | **0,8514** | 0,83 | 0,7901 | 0.7816 | 0.823 | 0.8012 |
-| WTC11 | **0,7354** | 0,718 | 0,6796 | 0.6254 | 0.7237 | 0.6724 |
+| Cell type | Original performance | MPRALegnet | Mprann | Malinois | PARM | DREAM-RNN | ReporterNet | Lyra |
+|-----------|:---------------:|:----------------:|:-------------------:|:--------------------:|:--------------------:|:--------------------:| :--------------------:| :--------------------:|
+| HepG2 | **0,8189** | 0,806 | 0,7736 | 0.7274 | 0.7985 | 0.7767 | ? | ? |
+| K562 | **0,8514** | 0,83 | 0,7901 | 0.7816 | 0.823 | 0.8012 | ? | ? |
+| WTC11 | **0,7354** | 0,718 | 0,6796 | 0.6254 | 0.7237 | 0.6724 | ? | ? |
 
 | Cell type | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -323,11 +331,11 @@ For the DNA language models (ModernGENA-base, ModernGENA-large, NTv3, Caduceus-P
 
 Pearson correlation, r
 
-| Cell type | Original performance | MPRALegnet | Mprann | Malinois | PARM | DREAM_RNN |
-|-----------|:---------------:|:----------------:|:-------------------:|:--------------------:|:--------------------:| :--------------------:|
-| HepG2 | 0,78 | **0,798** | 0,7633 | 0.708170 | 0.7886 | 0.742 |
-| K562 | 0,75 | **0,759** | 0,7248 | 0.666216 | 0.755 | 0.6883 |
-| WTC11 | 0,77 | **0,77** | 0,738 | 0.690842 | 0.7658 | 0.7034 |
+| Cell type | Original performance | MPRALegnet | Mprann | Malinois | PARM | DREAM_RNN | ReporterNet | Lyra |
+|-----------|:---------------:|:----------------:|:-------------------:|:--------------------:|:--------------------:| :--------------------:|:--------------------:| :--------------------:|
+| HepG2 | 0,78 | **0,798** | 0,7633 | 0.708170 | 0.7886 | 0.742 | ? | ? |
+| K562 | 0,75 | **0,759** | 0,7248 | 0.666216 | 0.755 | 0.6883 | ? | ? |
+| WTC11 | 0,77 | **0,77** | 0,738 | 0.690842 | 0.7658 | 0.7034 | ? | ? |
 
 | Cell type | Original performance | ModernGENA-base | ModernGENA-large | NTv3 | Caduceus-PS | DNABERT-2 |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
